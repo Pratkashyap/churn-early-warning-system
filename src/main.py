@@ -12,7 +12,6 @@ Prerequisite: python data/generate_data.py must be run first.
 
 import sys
 import os
-import time
 import argparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -23,13 +22,12 @@ from rich.table import Table
 from rich.rule import Rule
 from rich import box
 import orchestrator
-import quality_critic
 
 console = Console()
 
 BANNER = """
-WBD APAC — Churn Early Warning System
-Max / HBO Max | Project 2 | Powered by Claude
+Churn Early Warning System
+APAC Streaming | Project 2 | Powered by Claude
 """
 
 TEST_CASES = [

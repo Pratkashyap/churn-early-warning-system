@@ -8,7 +8,7 @@ Model: Claude Haiku (fast + cheap — scoring is mechanical not deep reasoning)
 import anthropic
 import time
 
-SYSTEM_PROMPT = """You are the Quality Critic in a multi-agent churn early warning system for Max/HBO Max APAC.
+SYSTEM_PROMPT = """You are the Quality Critic in a multi-agent churn early warning system for APAC Streaming.
 
 YOUR ROLE: Score every agent output before it reaches the user.
            Enhance or rewrite if the score is too low.

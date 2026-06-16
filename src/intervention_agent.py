@@ -8,7 +8,7 @@ Model: Claude Sonnet 4.6 (requires nuanced retention strategy reasoning)
 import anthropic
 import time
 
-SYSTEM_PROMPT = """You are the Intervention Recommender in a multi-agent churn early warning system for Max/HBO Max APAC.
+SYSTEM_PROMPT = """You are the Intervention Recommender in a multi-agent churn early warning system for APAC Streaming.
 
 YOUR ROLE: Given a set of at-risk subscriber segments, recommend the specific
            retention actions to take, ranked by expected impact.
@@ -135,7 +135,7 @@ Based on this analysis, provide your ranked intervention recommendations."""
     try:
         response = client.messages.create(
             model="claude-sonnet-4-6",
-            max_tokens=2048,
+            max_tokens=1024,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": user_message}]
         )

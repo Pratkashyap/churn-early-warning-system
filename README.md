@@ -1,7 +1,7 @@
-# Churn Early Warning System — WBD APAC
+# Churn Early Warning System — APAC Streaming
 
 > Multi-agent AI platform that detects subscriber churn risk **before** it happens.
-> Built for Max / HBO Max APAC. Powered by Claude Sonnet 4.6 & Haiku 4.5.
+> 10 APAC markets. Powered by Claude Sonnet 4.6 & Haiku 4.5.
 
 Instead of discovering churn after cancellation, this system reads behavioural
 signals 7–21 days in advance and surfaces specific interventions while there is
@@ -11,7 +11,7 @@ still time to act.
 
 ## The Problem
 
-**Before:** Monthly churn report → post-mortem analysis → too late to intervene
+**Before:** Monthly churn report → post-mortem analysis → too late to intervene  
 **After:** Daily risk scan → at-risk segments identified → intervention triggered → retention saved
 
 ---
@@ -20,7 +20,7 @@ still time to act.
 
 | Agent | Model | Role |
 |---|---|---|
-| **Orchestrator** | Sonnet 4.6 | Routes all questions A–F, synthesises final structured answer |
+| **Orchestrator** | Haiku 4.5 (routing) + Sonnet 4.6 (synthesis) | Routes questions A–F, synthesises final structured answer |
 | **Data Agent** | Haiku 4.5 | Natural language → DuckDB SQL → clean result sets only |
 | **Churn Signal Agent** | Sonnet 4.6 | Interprets behavioural signals, assigns risk tier + churn segment |
 | **Intervention Recommender** | Sonnet 4.6 | Retention tactics ranked by expected impact per segment |
@@ -92,7 +92,10 @@ churn-early-warning-system/
 │   ├── quality_critic.py        # Quality Critic — 0-10 scorer
 │   └── main.py                  # Terminal UI entry point (Rich)
 ├── data/
-│   └── generate_data.py         # Generates wbd_apac_churn.db
+│   ├── generate_data.py         # Generates apac_churn.db
+│   └── check_db.py              # Quick DB row count check
+├── logs/
+│   └── dashboard_errors.log     # Auto-generated — all dashboard errors logged here
 ├── dashboard_app.py             # Streamlit dashboard — 4 tabs
 ├── requirements.txt
 ├── .env.example
@@ -116,7 +119,7 @@ cp .env.example .env
 # 3. Generate the database
 python data/generate_data.py
 
-# 4. Launch the Streamlit dashboard
+# 4. Launch the Streamlit dashboard  ← open http://localhost:8501
 streamlit run dashboard_app.py
 
 # 5. Or use terminal mode
@@ -163,7 +166,7 @@ Simulated subscriber and viewing data for 10 APAC markets:
 
 ---
 
-## Part of the WBD APAC Multi-Agent AI Series
+## Part of the APAC Streaming Multi-Agent AI Series
 
 | # | Project | Status |
 |---|---|---|
@@ -172,7 +175,3 @@ Simulated subscriber and viewing data for 10 APAC markets:
 | 3 | APAC Subscriber Health Dashboard | Planned |
 | 4 | Content ROI Attribution Engine | Planned |
 | 6 | Subscriber Lifecycle Journey Analyst | Planned |
-
----
-
-*Built by the WBD APAC Data Analytics & Science team.*

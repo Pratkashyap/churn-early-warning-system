@@ -1,8 +1,8 @@
 """
 Churn Early Warning System — Dashboard
-WBD APAC | Max / HBO Max Streaming | Project 2
+APAC Streaming | Project 2
 """
-import os, sys, time
+import os, sys, time, logging, traceback
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
@@ -11,7 +11,22 @@ import duckdb
 _ROOT = os.path.abspath(os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(_ROOT, "src"))
 
-DB_PATH = os.path.join(_ROOT, "data", "wbd_apac_churn.db")
+DB_PATH    = os.path.join(_ROOT, "data", "apac_churn.db")
+_LOG_PATH  = os.path.join(_ROOT, "logs", "dashboard_errors.log")
+
+# ── Error logger ──────────────────────────────────────────────
+os.makedirs(os.path.join(_ROOT, "logs"), exist_ok=True)
+_logger = logging.getLogger("churn_dashboard")
+if not _logger.handlers:
+    _fh = logging.FileHandler(_LOG_PATH, encoding="utf-8")
+    _fh.setFormatter(logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(message)s", datefmt="%Y-%m-%d %H:%M:%S"))
+    _logger.addHandler(_fh)
+    _logger.setLevel(logging.ERROR)
+
+def _log_error(context: str, exc: Exception):
+    """Log an error with full traceback to the error log file."""
+    _logger.error("[%s] %s\n%s", context, str(exc), traceback.format_exc())
 
 # ─────────────────────────────────────────────────────────────
 st.set_page_config(page_title="Churn Early Warning System",
@@ -113,7 +128,7 @@ st.markdown("""
       CHURN EARLY WARNING SYSTEM
     </span>
     <span style="color:rgba(255,255,255,0.55);font-size:12px;margin-left:14px;">
-      WBD APAC · Max / HBO Max
+      APAC Streaming
     </span>
   </div>
   <span style="color:rgba(255,255,255,0.45);font-size:11px;">5 Agents · Live Data</span>
@@ -128,6 +143,7 @@ def qry(sql):
         con.close()
         return df
     except Exception as e:
+        _log_error(f"qry() SQL={sql[:80]}", e)
         return pd.DataFrame({"error": [str(e)]})
 
 def fmt_n(n):
@@ -236,6 +252,34 @@ with st.sidebar:
                         ("pill-med","MEDIUM — monitor"),
                         ("pill-low","LOW — stable")]:
         st.markdown(f'<div class="{pill}" style="margin:3px 0;">{label}</div>', unsafe_allow_html=True)
+
+    # ── Error log viewer ────────────────────────────────────
+    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("""
+    <div style="font-size:10px;color:#94A3B8;padding-top:8px;border-top:1px solid #E2E8F0;">
+      <b>System Log</b>
+    </div>""", unsafe_allow_html=True)
+    if os.path.exists(_LOG_PATH):
+        try:
+            with open(_LOG_PATH, encoding="utf-8") as _f:
+                _lines = _f.readlines()
+            _recent = _lines[-6:] if len(_lines) > 6 else _lines
+            if _recent:
+                for _ln in _recent:
+                    st.markdown(
+                        f'<div style="font-size:9px;color:#DC2626;font-family:monospace;'
+                        f'white-space:pre-wrap;word-break:break-all;line-height:1.4;">'
+                        f'{_ln.strip()}</div>', unsafe_allow_html=True)
+            else:
+                st.markdown(
+                    '<div style="font-size:9px;color:#16A34A;">No errors logged.</div>',
+                    unsafe_allow_html=True)
+        except Exception:
+            pass
+    else:
+        st.markdown(
+            '<div style="font-size:9px;color:#16A34A;">No errors logged.</div>',
+            unsafe_allow_html=True)
 
 # ── Tabs ──────────────────────────────────────────────────────
 tab1, tab2, tab3, tab4 = st.tabs([
@@ -387,7 +431,10 @@ with tab1:
                 import orchestrator as orch
                 result   = orch.run(query_to_run, verbose=False, on_status=on_status)
                 response = result.get("answer") or "No response from agent team."
+                if result.get("error"):
+                    _log_error(f"orchestrator.run() q={query_to_run[:60]}", Exception(result["error"]))
             except Exception as e:
+                _log_error(f"dashboard agent call q={query_to_run[:60]}", e)
                 response = f"**Agent error:** {e}"
 
             total = time.time() - t0

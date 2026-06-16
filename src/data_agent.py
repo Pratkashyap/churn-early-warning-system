@@ -11,10 +11,10 @@ import anthropic
 import json
 import time
 
-DB_PATH = r"C:\Users\pkashyap\.gemini\antigravity\scratch\project2\data\wbd_apac_churn.db"
+DB_PATH = r"C:\Users\pkashyap\.gemini\antigravity\scratch\project2\data\apac_churn.db"
 
 SCHEMA_CONTEXT = """
-You generate DuckDB SQL queries for a Max/HBO Max APAC subscriber churn analytics database.
+You generate DuckDB SQL queries for an APAC Streaming subscriber churn analytics database.
 
 TABLES & COLUMNS:
 
@@ -63,7 +63,7 @@ RULES:
 - Return ONLY the SQL query, no explanation, no markdown
 """
 
-SYSTEM_PROMPT = f"""You are the Data Agent in a multi-agent churn early warning system for Max/HBO Max APAC.
+SYSTEM_PROMPT = f"""You are the Data Agent in a multi-agent churn early warning system for APAC Streaming.
 
 YOUR ROLE: Convert natural language questions into DuckDB SQL queries. Return data only. Never interpret or explain results.
 

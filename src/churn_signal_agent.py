@@ -7,10 +7,9 @@ Model: Claude Sonnet 4.6 (requires deep behavioural pattern reasoning)
 """
 
 import anthropic
-import json
 import time
 
-SYSTEM_PROMPT = """You are the Churn Signal Agent in a multi-agent churn early warning system for Max/HBO Max APAC.
+SYSTEM_PROMPT = """You are the Churn Signal Agent in a multi-agent churn early warning system for APAC Streaming.
 
 YOUR ROLE: Interpret behavioural data to identify churn risk, classify into segments,
            and explain the specific signals driving the risk.
@@ -130,7 +129,7 @@ Analyse the churn signals in this data and provide your structured assessment.""
     try:
         response = client.messages.create(
             model="claude-sonnet-4-6",
-            max_tokens=2048,
+            max_tokens=1024,
             system=SYSTEM_PROMPT,
             messages=[{"role": "user", "content": user_message}]
         )

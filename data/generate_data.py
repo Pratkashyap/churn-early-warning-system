@@ -1,6 +1,6 @@
 """
 Project 2 — Churn Early Warning System
-Data Generator: Creates wbd_apac_churn.db with all 5 tables.
+Data Generator: Creates apac_churn.db with all 5 tables.
 
 Tables:
   subscribers         (~20,000 rows)
@@ -19,7 +19,7 @@ from datetime import date, timedelta
 
 random.seed(42)
 
-DB_PATH = r"C:\Users\pkashyap\.gemini\antigravity\scratch\project2\data\wbd_apac_churn.db"
+DB_PATH = r"C:\Users\pkashyap\.gemini\antigravity\scratch\project2\data\apac_churn.db"
 TODAY = date(2026, 6, 14)
 WINDOW_START = TODAY - timedelta(days=90)
 
@@ -620,7 +620,7 @@ def main():
 
     conn.close()
     print()
-    print("=== Data generation complete. wbd_apac_churn.db is ready. ===")
+    print("=== Data generation complete. apac_churn.db is ready. ===")
 
 
 if __name__ == "__main__":

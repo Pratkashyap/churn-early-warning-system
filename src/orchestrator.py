@@ -17,7 +17,7 @@ import churn_signal_agent
 import intervention_agent
 import quality_critic
 
-SYSTEM_PROMPT = """You are the Orchestrator in a multi-agent churn early warning system for Max/HBO Max APAC.
+SYSTEM_PROMPT = """You are the Orchestrator in a multi-agent churn early warning system for APAC Streaming.
 
 YOUR ROLE: Receive natural language questions about subscriber churn risk.
            Classify into the correct category. Route to specialist agents.
@@ -68,7 +68,7 @@ and the exact SQL question(s) to send to the Data Agent. Format:
   DATA_QUERY_2: [optional second query if needed]
 """
 
-SYNTHESIS_PROMPT = """You are the Orchestrator synthesising a final answer for a user of the Max/HBO Max APAC churn early warning system.
+SYNTHESIS_PROMPT = """You are the Orchestrator synthesising a final answer for a user of the APAC Streaming churn early warning system.
 
 You have received the outputs from specialist agents. Combine them into a single clear, structured answer.
 
@@ -103,8 +103,8 @@ def classify_and_route(question: str) -> dict:
     client = anthropic.Anthropic()
 
     response = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=512,
+        model="claude-haiku-4-5-20251001",
+        max_tokens=256,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": f"Classify and route this question:\n\n{question}"}]
     )
@@ -191,7 +191,7 @@ def synthesise(question: str, routing: dict, data_results: list,
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
-        max_tokens=1024,
+        max_tokens=800,
         system=SYNTHESIS_PROMPT,
         messages=[{"role": "user", "content": user_message}]
     )
